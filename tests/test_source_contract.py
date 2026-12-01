@@ -14,6 +14,17 @@ def public_files():
         yield ROOT / name
 
 
+def png_chunks(path):
+    """Chunk types of a PNG; images carry pixels only, so any metadata chunk is reported."""
+    data = path.read_bytes()
+    assert data[:8] == b'\x89PNG\r\n\x1a\n', path
+    chunks, offset = set(), 8
+    while offset < len(data):
+        length = int.from_bytes(data[offset:offset + 4], 'big')
+        chunks.add(data[offset + 4:offset + 8])
+        offset += 12 + length
+    return chunks
+
 class SourceContractTests(unittest.TestCase):
     def test_public_document_links_resolve(self):
         for path in ROOT.glob('*.md'):
@@ -28,6 +39,9 @@ class SourceContractTests(unittest.TestCase):
         # Assemble sentinel strings so this test does not itself contain the forbidden value.
         forbidden = ['C:' + '\\Users\\', 'D:' + '\\pico4-backup', 'D:' + '/pico4-backup', 'PA8A10' + 'MGH5250115D', 'local-region' + '-switch']
         for path in public_files():
+            if path.suffix == '.png':
+                self.assertEqual(png_chunks(path) - {b'IHDR', b'PLTE', b'tRNS', b'IDAT', b'IEND'}, set(), str(path.relative_to(ROOT)))
+                continue
             source = path.read_text(encoding='utf-8-sig')
             for value in forbidden:
                 self.assertNotIn(value, source, str(path.relative_to(ROOT)))

@@ -42,8 +42,10 @@ def runtime(output, tools, library, keystore=None, alias='panel'):
               '--min-api', '29', '--output', output, *classes.rglob('*.class')])
     unsigned, aligned, apk = [output / name for name in ('unsigned.apk', 'aligned.apk', 'PicoRegionSwitch.apk')]
     version = json.loads((ROOT / 'version.json').read_text(encoding='utf-8'))
+    resources = output / 'resources.zip'
+    core.run([tools.binary('aapt2'), 'compile', '--dir', ROOT / 'headset/res', '-o', resources])
     core.run([tools.binary('aapt2'), 'link', '-o', unsigned, '--manifest', ROOT / 'headset/AndroidManifest.xml', '-I', tools.android,
-              '--version-code', str(version['version_code']), '--version-name', version['version']])
+              '--version-code', str(version['version_code']), '--version-name', version['version'], resources])
     with zipfile.ZipFile(unsigned, 'a', compression=zipfile.ZIP_DEFLATED) as archive:
         archive.write(output / 'classes.dex', 'classes.dex')
     if keystore is None:

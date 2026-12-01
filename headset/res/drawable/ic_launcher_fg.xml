@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Globe body: whisper terracotta paper fill -->
+    <path android:pathData="M54,54 m-16,0 a16,16 0 1,0 32,0 a16,16 0 1,0 -32,0">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="40" android:startY="38"
+                android:endX="68" android:endY="70"
+                android:startColor="#38D97757"
+                android:endColor="#12A69F93" />
+        </aapt:attr>
+    </path>
+    <!-- Meridian and equator (warm stone) -->
+    <path
+        android:strokeColor="#FFA69F93"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M54,38 A7,16 0 1,0 54,70 A7,16 0 1,0 54,38 M38,54 A16,5 0 0,0 70,54" />
+    <!-- Globe outline (warm cream) -->
+    <path
+        android:strokeColor="#FFF0ECE4"
+        android:strokeWidth="2.6"
+        android:fillColor="#00000000"
+        android:pathData="M54,54 m-16,0 a16,16 0 1,0 32,0 a16,16 0 1,0 -32,0" />
+    <!-- Switching orbit: cream arc forward, stone arc back -->
+    <path
+        android:strokeColor="#FFF0ECE4"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000"
+        android:pathData="M29.49,46.97 A25.5,25.5 0 0,1 76.92,42.82 M78.08,37.34 L76.92,42.82 L71.89,40.37" />
+    <path
+        android:strokeColor="#FFA69F93"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000"
+        android:pathData="M78.51,61.03 A25.5,25.5 0 0,1 31.08,65.18 M29.92,70.66 L31.08,65.18 L36.11,67.63" />
+    <!-- Regional nodes (Claude terracotta) with soft halos -->
+    <path
+        android:fillColor="#38D97757"
+        android:pathData="M47.29,58.54 m-5.2,0 a5.2,5.2 0 1,0 10.4,0 a5.2,5.2 0 1,0 -10.4,0 M59.79,45 m-5.2,0 a5.2,5.2 0 1,0 10.4,0 a5.2,5.2 0 1,0 -10.4,0" />
+    <path
+        android:fillColor="#FFD97757"
+        android:pathData="M47.29,58.54 m-2.9,0 a2.9,2.9 0 1,0 5.8,0 a2.9,2.9 0 1,0 -5.8,0 M59.79,45 m-2.9,0 a2.9,2.9 0 1,0 5.8,0 a2.9,2.9 0 1,0 -5.8,0" />
+</vector>
