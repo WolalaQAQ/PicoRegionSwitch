@@ -35,5 +35,10 @@ set_perm "$MODPATH/uninstall.sh" 0 0 0755
 for name in cn global upgrade-source-cn upgrade-source-global; do set_perm "$MODPATH/install-$name.sh" 0 0 0700; done
 cp "$MODPATH/bin/region-rename" "$STATE/region-rename"
 chmod 700 "$STATE/region-rename"
+rm -f /data/system/package_cache/*/PicoRegionSwitch-*
+rm -f /data/media/0/Android/data/com.pvr.shortcut/files/.APP_ICON/com.pico4.regionswitch_*.png \
+      /data/media/0/Android/data/com.picovr.settings/files/.APP_ICON/com.pico4.regionswitch_*.png \
+      /data/media/0/Android/data/com.android.permissioncontroller/files/.APP_ICON/com.pico4.regionswitch_*.png
+ui_print '- Cleared panel parse and Dock icon caches for the next boot.'
 ui_print '- One ZIP, one headset panel. Reboot once when installation succeeds.'
 ui_print '- First boot verifies the installation; it never switches regions automatically.'

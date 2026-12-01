@@ -83,6 +83,8 @@ class SourceContractTests(unittest.TestCase):
         installer = (ROOT / 'headset/module/customize.sh').read_text()
         self.assertIn('FirstInstall --prepare', installer)
         self.assertIn('FirstInstall --check-update', installer)
+        self.assertIn('rm -f /data/system/package_cache/*/PicoRegionSwitch-*', installer)
+        self.assertIn('/data/media/0/Android/data/com.pvr.shortcut/files/.APP_ICON/com.pico4.regionswitch_*.png', installer)
 
 
 if __name__ == '__main__':
