@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.6.1] - 2026-12-02
+### Features
+- Redesign the headset panel in a warm-dark theme tailored for PICO 4 Pro 2D panels, with serif headings, monospace technical status fields, enlarged raycast-friendly controls (≥52dp), custom confirmation dialogs, and hover/focus visual feedback.
+- Add an original geometric adaptive icon and 192×192 PNG fallbacks (globe with dual switching arcs) and compile `headset/res` resources automatically in `tools/build.py`.
+- Clear the panel's PackageManager parse cache (`PicoRegionSwitch-*`) and PICO Dock `.APP_ICON` caches during Magisk installation so updated icons and metadata take effect on the next boot.
+- Rewrite user and developer documentation with full English/Chinese parity and add community links.
+### Design Rationale
+- Because Magisk pins mounted system directory timestamps, clearing only the panel's parse cache entry and PICO's version-keyed `.APP_ICON` files ensures icon and UI updates reload cleanly without forcing a full-device package cache rebuild.
+- Extend `tests/test_source_contract.py` to validate PNG chunks directly so image assets remain free of stray metadata while keeping full text checks across source files.
+### Notes & Caveats
+- Panel-side UI, icon, installer cache handling, and documentation update only; the switching engine, audited `services.jar` patch, eight-app profiles, data banks, and zero-permission panel contract remain unchanged from `v0.6.0`.
+- Existing `v0.6.0` users can flash the `v0.6.1` ZIP directly in Magisk and reboot once; banks, active region, and account data are preserved.
+
 ## [0.6.0] - 2026-11-09
 ### Features
 - Independent MIT-licensed source project for the eight-app offline CN/global switcher.

@@ -50,7 +50,7 @@ One offline Magisk ZIP bundles the on-headset panel (**区域切换**), the back
 
 ## Requirements
 
-Validated on **PICO 4 Pro** running **CN OS 5.13.7** (`v0.6.0`), covering first installation, preparation recovery, first-boot verification, CN/Global round-trips, panel-independent completion, fault rollback, and clean overlay removal.
+Core switching and first-install flows were validated on **PICO 4 Pro** running **CN OS 5.13.7** (`v0.6.0` baseline), covering first installation, preparation recovery, first-boot verification, CN/Global round-trips, panel-independent completion, fault rollback, and clean overlay removal.
 
 | Requirement | Details |
 |---|---|
